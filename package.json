@@ -1,7 +1,7 @@
 {
   "name": "noodlestan/purrfiles",
   "version": "0.0.1",
-  "description": "Home of meta service, entity models, and the extraction tooling shared by Noodlestan docs sites.",
+  "description": "Monorepo with the Noodlestan entity model, meta service, and extraction tools.",
   "keywords": [
     "metadata",
     "extraction",
@@ -50,7 +50,7 @@
     "ci": "npm run ci:root && turbo run ci"
   },
   "devDependencies": {
-    "@noodlestan/conventions-typescript": "0.1.0",
+    "@noodlestan/conventions-typescript": "0.2.0",
     "@noodlestan/conventions-unit-tests": "0.1.0",
     "@noodlestan/esbuild": "0.1.1",
     "@noodlestan/eslint-config": "0.0.9",
