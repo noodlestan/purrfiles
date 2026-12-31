@@ -36,6 +36,7 @@ The container shape and the meta-service ownership query (`getModuleEntities`) a
 
 - **$** `npm run lint` — Check formatting across the repository.
 - **$** `npm run ci` — Run root lint and every package's CI.
+- **$** `npm run peer:check` — Enforce Noodlestan Commons conventions.
 
 ## License
 

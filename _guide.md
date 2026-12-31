@@ -54,4 +54,5 @@ Runs automatically on pre-commit hook (from the repository root):
 
 ```bash
 npm run ci # lint, then every package's ci
+npm run peer:check # enforces Noodlestan commons conventions
 ```
