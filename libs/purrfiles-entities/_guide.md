@@ -1,6 +1,6 @@
 # Purrfiles Entities
 
-The `@noodlestan/purrfiles-entities` package provides the browser-safe purrception entity model, the `Module` entity type, entity helpers, and a framework-agnostic meta service.
+The `@noodlestan/purrfiles-entities` package provides the browser-safe purrception entity model, the `Module` and `construct` entity types, entity helpers, and a framework-agnostic meta service. Repository scope, the module entity's relationship to no-comply's, and the temporary single-home arrangement are recorded in the [repository README](../../README.md) and `knowledge/adr/entities-home.md`.
 
 ## Recommended Reading
 

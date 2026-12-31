@@ -1,6 +1,6 @@
 # Purrfiles Extract
 
-The `@noodlestan/purrfiles-extract` package extracts generic `Module` entities from a TypeScript source tree.
+The `@noodlestan/purrfiles-extract` package extracts generic `Module` entities and `construct` entities (by configured constructs root) from a TypeScript source tree. Repository scope and the temporary single-home arrangement are recorded in the [repository README](../../README.md) and `knowledge/adr/entities-home.md`.
 
 ## Recommended Reading
 

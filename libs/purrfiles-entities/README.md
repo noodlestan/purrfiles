@@ -4,13 +4,14 @@
 
 Browser-safe entity model and query service shared by docs consumers.
 
-This package is part of the [Art MD](https://art-md.noodlestan.org) project.
+This package is part of the Purrfiles project, the shared entity-model home for Noodlestan docs sites (moved here from Art MD). Domain-specific entity kinds stay with their domains — see the repository README's _Scope and non-goals_.
 
 ## Public API
 
-- `createMetaService(entities, options?)` — creates a framework-agnostic service for querying entities.
+- `createMetaService(entities, options?)` — creates a framework-agnostic service for querying entities, including module and construct lookups.
 - `PurrfilesEntityData`, `PurrfilesEntityPartial` — the generic entity model.
 - `ModuleEntityData`, `ModuleEntityPartial`, `ModuleEntityFiles`, `createModuleEntityPartial` — the `Module` entity type; `ModuleEntityData` carries `functions`, the names of the functions declared by the module.
+- `ConstructEntityData`, `ConstructEntityPartial`, `ConstructEntityFiles`, `createConstructEntityPartial` — the `construct` entity type; carries per-part data (`factory`/`parser`/`serializer`, only the parts the construct implements) plus aggregated top-level `functions` and `symbols`.
 - `getEntityTypes`, `getEntityFunctions` — entity declaration helpers.
 
 ## Usage
@@ -29,7 +30,7 @@ const entities = meta.getEntities();
 
 ## Development
 
-Make sure you read the [Art MD README](../../README.md) first.
+Make sure you read the [repository README](../../README.md) first.
 
 ### Scripts
 

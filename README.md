@@ -15,6 +15,21 @@ Home of meta service, entity models, and the extraction tooling shared by Noodle
 
 Both move here from Art MD with their records and knowledge intact.
 
+## Scope and non-goals
+
+This repository is the shared home for the _generic_ entity model, meta service, and extraction tooling used by Noodlestan docs sites: the `module` kind, the `construct` kind (a config-driven aggregate entity for packages that organise code as constructs with `factory`/`parser`/`serializer` parts), and their extractors.
+
+Domain-specific entity kinds do **not** live here. No-comply's kinds (`Component`, `Controller`, `Mixin`, `Provider`, `Service`, `Context`) remain in no-comply's own meta packages; only the generic subset (module pattern, shared entity shape, meta service) was transplanted here. A wholesale migration of no-comply entities into this repository is neither planned nor decided — see [Entities Home](knowledge/adr/entities-home.md), which also records that this single-home arrangement is temporary and must be revised when a second art-specific kind family appears or a migration is actually decided.
+
+## The `module` entity: here vs no-comply
+
+One generic `module` kind serves both shapes; there is deliberately no second module type.
+
+- **Here (Art MD sites):** a module page owns its own symbols — `ModuleEntityData.functions` plus its types — and there are no sibling entity kinds pointing at it.
+- **No-comply:** a module owns sibling entities through their `module` field (components, controllers, … listed on the module page), and `ModuleEntityData` carries the owned names as `helpers` instead of `functions`.
+
+The container shape and the meta-service ownership query (`getModuleEntities`) are the same in both. If no-comply ever adopts this package's module, the reconciliation is renaming `helpers` → `functions` and updating its docs pages accordingly — not forking the kind.
+
 ## Development
 
 ### Scripts

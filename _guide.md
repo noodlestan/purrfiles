@@ -15,6 +15,7 @@ Agents SHOULD scan these files for relevant clarifications when faced with ambig
 ## Repository Layout
 
 ```
+knowledge/  — architecture decisions (adr/)
 libs/       — library packages
 cli/        — CLI packages
 ```
