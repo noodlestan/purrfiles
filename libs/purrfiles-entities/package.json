@@ -1,6 +1,6 @@
 {
   "name": "@noodlestan/purrfiles-entities",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Purrception entity types and a framework-agnostic meta service.",
   "keywords": [
     "library",
@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/noodlestan/art-md.git",
+    "url": "https://github.com/noodlestan/purrfiles.git",
     "directory": "libs/purrfiles-entities/"
   },
   "type": "module",
@@ -30,6 +30,7 @@
   },
   "files": [
     "dist",
+    "CHANGELOG.md",
     "LICENSE-MIT",
     "README.md"
   ],
