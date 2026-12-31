@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.0.2
+
+### Added
+
+- **Construct extractor:** `createConstructEntityExtractor({ root, parts, … })` discovers construct entities by configured root (direct children only) and extracts per-part symbols; pair with the module extractor's `ignore` including the root so construct directories are claimed once, as constructs. Depends on `@noodlestan/purrfiles-entities@0.0.2`.
+
 ## 0.0.1
 
 ### Added

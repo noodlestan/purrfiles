@@ -1,6 +1,6 @@
 {
   "name": "@noodlestan/purrfiles-extract",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Purrception extraction tools for TypeScript source trees.",
   "keywords": [
     "cli",
@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/noodlestan/art-md.git",
+    "url": "https://github.com/noodlestan/purrfiles.git",
     "directory": "cli/purrfiles-extract/"
   },
   "type": "module",
@@ -30,6 +30,7 @@
   },
   "files": [
     "dist",
+    "CHANGELOG.md",
     "LICENSE-MIT",
     "README.md"
   ],
@@ -45,7 +46,7 @@
     "ci": "npm run lint && npm run build && npm run test:ci"
   },
   "dependencies": {
-    "@noodlestan/purrfiles-entities": "0.0.1",
+    "@noodlestan/purrfiles-entities": "0.0.2",
     "@purrception/lang-ts-extract": "0.1.1",
     "@purrception/primitives": "0.1.0",
     "@purrception/source-fs": "0.1.1"
