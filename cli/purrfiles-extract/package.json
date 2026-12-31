@@ -1,6 +1,6 @@
 {
   "name": "@noodlestan/purrfiles-extract",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Purrception extraction tools for TypeScript source trees.",
   "keywords": [
     "cli",

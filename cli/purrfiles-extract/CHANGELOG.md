@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.0.3
+
+### Fixed
+
+- **Qualified module names:** `createModuleEntityExtractor` now names nested modules by their root-relative path (e.g. `parser/context` vs `serializer/context`) instead of the bare directory basename, so same-named modules under different parents no longer collide in the meta index. The `module` field now carries the full parent path. Top-level module names are unchanged.
+
 ## 0.0.2
 
 ### Added
