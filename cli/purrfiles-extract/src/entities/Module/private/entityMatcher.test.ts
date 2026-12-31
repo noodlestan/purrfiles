@@ -23,16 +23,29 @@ describe('createEntityMatcher', () => {
 		});
 	});
 
-	it('WHEN the directory is nested THEN sets the parent module name', async () => {
+	it('WHEN the directory is nested THEN names the entity by its qualified path and sets the parent module', async () => {
 		const partial = await createEntityMatcher()(makeContext('test/helpers', 'src/test/helpers'));
 
 		expect(partial).toEqual({
 			type: 'module',
-			name: 'helpers',
+			name: 'test/helpers',
 			package: '@art-md/parser',
 			module: 'test',
 			path: 'src/test/helpers',
 		});
+	});
+
+	it('WHEN two nested directories share a basename THEN their qualified names stay distinct', async () => {
+		const matcher = createEntityMatcher();
+		const parserContext = await matcher(makeContext('parser/context', 'src/parser/context'));
+		const serializerContext = await matcher(
+			makeContext('serializer/context', 'src/serializer/context'),
+		);
+
+		expect(parserContext?.name).toBe('parser/context');
+		expect(parserContext?.module).toBe('parser');
+		expect(serializerContext?.name).toBe('serializer/context');
+		expect(serializerContext?.module).toBe('serializer');
 	});
 
 	it('WHEN the directory is the root dir THEN yields no entity', async () => {

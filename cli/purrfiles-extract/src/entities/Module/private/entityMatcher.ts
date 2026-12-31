@@ -38,9 +38,12 @@ export function createEntityMatcher(
 			return;
 		}
 
-		const name = path.basename(relative);
+		// Qualified name: the root-relative path, so nested modules sharing a
+		// basename (`parser/context` vs `serializer/context`) stay distinct
+		// entities instead of colliding on `context`.
+		const name = relative.split(path.sep).join('/');
 		const parent = path.dirname(relative);
-		const module = parent === '.' ? undefined : path.basename(parent);
+		const module = parent === '.' ? undefined : parent.split(path.sep).join('/');
 		// eslint-disable-next-line dot-notation
 		const packageName = ctx.fsContext.meta['package'] as string;
 		const partial = createEntityPartial('module', name, packageName);

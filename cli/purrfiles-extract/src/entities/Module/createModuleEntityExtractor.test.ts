@@ -38,12 +38,12 @@ describe('createModuleEntityExtractor', () => {
 		expect(buildDocument?.symbols.declared).toHaveProperty('buildDocument');
 	});
 
-	it('WHEN a module is nested THEN sets the parent module name', async () => {
+	it('WHEN a module is nested THEN names it by qualified path and sets the parent module name', async () => {
 		const entities = await extractParserModules();
-		const document = entities.find(entity => entity.name === 'document');
+		const document = entities.find(entity => entity.name === 'test/helpers/document');
 
 		expect(document).toBeDefined();
-		expect(document?.module).toBe('helpers');
+		expect(document?.module).toBe('test/helpers');
 	});
 
 	it('WHEN a directory holds nothing but subdirectories THEN it is not a module', async () => {
