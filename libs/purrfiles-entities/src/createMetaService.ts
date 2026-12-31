@@ -1,4 +1,8 @@
-import type { ModuleEntityData, PurrfilesEntityData } from './entities/index.js';
+import type {
+	ConstructEntityData,
+	ModuleEntityData,
+	PurrfilesEntityData,
+} from './entities/index.js';
 import { indexEntities, resolveEntityExpressionParts } from './private/index.js';
 import type { ResolvedExpression } from './private/index.js';
 import type { PurrfilesMetaAPI, PurrfilesMetaOptions } from './types.js';
@@ -63,6 +67,24 @@ export function createMetaService(
 		return byType.map(byName => Object.values(byName).filter(ent => ent.module === mod)).flat();
 	};
 
+	const getPackageConstructNames = (pkg: string) => {
+		const all = entities
+			.filter(ent => ent.package === pkg && ent.type === 'construct')
+			.map(ent => ent.name)
+			.filter(Boolean) as string[];
+
+		return [...new Set(all)];
+	};
+
+	const packageHasConstruct = (pkg: string, name: string) => {
+		return getPackageConstructNames(pkg).includes(name);
+	};
+
+	const getConstructMaybe = (pkg: string, name: string) => {
+		// eslint-disable-next-line dot-notation
+		return index[pkg]?.['construct']?.[name] as ConstructEntityData | undefined;
+	};
+
 	const matchExpression = (resolved: ResolvedExpression): PurrfilesEntityData | undefined => {
 		const { pkg, type, name } = resolved;
 
@@ -113,6 +135,9 @@ export function createMetaService(
 		packageHasModule,
 		getModuleMaybe,
 		getModuleEntities,
+		getPackageConstructNames,
+		packageHasConstruct,
+		getConstructMaybe,
 		resolveEntityExpression,
 		resolveLink,
 	};

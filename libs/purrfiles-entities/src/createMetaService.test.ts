@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { ModuleEntityData, PurrfilesEntityData } from './entities/index.js';
+import type {
+	ConstructEntityData,
+	ModuleEntityData,
+	PurrfilesEntityData,
+} from './entities/index.js';
 
 import { createMetaService } from './index.js';
 
@@ -15,6 +19,31 @@ function makeModuleEntityFixture(overrides: Partial<ModuleEntityData> = {}): Mod
 		symbols: { imported: {}, declared: {} },
 		...overrides,
 	} as ModuleEntityData;
+
+	return entity;
+}
+
+function makeConstructEntityFixture(
+	overrides: Partial<ConstructEntityData> = {},
+): ConstructEntityData {
+	const entity = {
+		type: 'construct',
+		name: 'FieldBlock',
+		package: '@art-md/constructs',
+		module: undefined,
+		path: 'src/constructs/FieldBlock',
+		parts: {
+			factory: { functions: ['createFieldBlock'], symbols: { imported: {}, declared: {} } },
+			parser: { functions: ['createFieldBlockParser'], symbols: { imported: {}, declared: {} } },
+			serializer: {
+				functions: ['createFieldBlockToMdast'],
+				symbols: { imported: {}, declared: {} },
+			},
+		},
+		functions: ['createFieldBlock', 'createFieldBlockParser', 'createFieldBlockToMdast'],
+		symbols: { imported: {}, declared: {} },
+		...overrides,
+	} as ConstructEntityData;
 
 	return entity;
 }
@@ -183,6 +212,52 @@ describe('createMetaService', () => {
 		const duplicated = [...entities, duplicate];
 
 		expect(() => createMetaService(duplicated)).toThrow('Duplicate entity parse of type module.');
+	});
+
+	it('FOR getPackageConstructNames returns construct names for a package', () => {
+		const fieldBlock = makeConstructEntityFixture();
+		const tag = makeConstructEntityFixture({
+			name: 'Tag',
+			path: 'src/constructs/Tag',
+			parts: { factory: { functions: ['createTag'], symbols: { imported: {}, declared: {} } } },
+			functions: ['createTag'],
+		});
+		const service = createMetaService([...entities, fieldBlock, tag]);
+
+		expect(service.getPackageConstructNames('@art-md/constructs')).toEqual(['FieldBlock', 'Tag']);
+		expect(service.getPackageConstructNames('@art-md/parser')).toEqual([]);
+	});
+
+	it('FOR packageHasConstruct checks whether a construct belongs to a package', () => {
+		const service = createMetaService([...entities, makeConstructEntityFixture()]);
+
+		expect(service.packageHasConstruct('@art-md/constructs', 'FieldBlock')).toBe(true);
+		expect(service.packageHasConstruct('@art-md/constructs', 'unknown')).toBe(false);
+	});
+
+	it('FOR getConstructMaybe returns the construct or undefined', () => {
+		const fieldBlock = makeConstructEntityFixture();
+		const service = createMetaService([...entities, fieldBlock]);
+
+		expect(service.getConstructMaybe('@art-md/constructs', 'FieldBlock')).toBe(fieldBlock);
+		expect(service.getConstructMaybe('@art-md/constructs', 'unknown')).toBeUndefined();
+	});
+
+	it('FOR resolveEntityExpression matches a construct by package, type, and name', () => {
+		const fieldBlock = makeConstructEntityFixture();
+		const service = createMetaService([...entities, fieldBlock]);
+
+		expect(service.resolveEntityExpression('@art-md/constructs:construct:FieldBlock')).toBe(
+			fieldBlock,
+		);
+	});
+
+	it('FOR createMetaService throws when constructs are duplicated', () => {
+		const duplicated = [...entities, makeConstructEntityFixture(), makeConstructEntityFixture()];
+
+		expect(() => createMetaService(duplicated)).toThrow(
+			'Duplicate entity FieldBlock of type construct.',
+		);
 	});
 
 	it('FOR createMetaService throws when entity data is invalid', () => {

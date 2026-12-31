@@ -1,1 +1,1 @@
-export const ENTITY_TYPES: string[] = ['module'];
+export const ENTITY_TYPES: string[] = ['module', 'construct'];
