@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.0.4
+
+### Added
+
+- **Module constants:** `createModuleEntityExtractor` extracts exported `UPPER_SNAKE_CASE` constants from a module's `constants.ts` as `constant` declarations in `symbols.declared` and records their names in `ModuleEntityData.constants`. Derives types from annotation, `@type` JSDoc, literal inference, or `unknown`.
+- **Package constants extractor:** `createPackageEntityExtractor()` extracts the package root's `constants.ts` into a `package` entity named `constants`, so package-level registries are available in meta. Add `findConstantsFile` to the file-resolution helpers.
+- **Shared helper:** `uniqueDeclarations` moved to `utils/helpers` and reused by the Module, Construct, and Package extractors.
+
+### Fixed
+
+- **JSDoc preservation:** interface declarations and typed arrow-const functions extracted through this pipeline now carry `description`, `templateTags`, and `tags` (from `@purrception/lang-ts-extract@0.2.0`).
+
 ## 0.0.3
 
 ### Fixed

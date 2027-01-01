@@ -1,6 +1,6 @@
 {
   "name": "@noodlestan/purrfiles-extract",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Purrception extraction tools for TypeScript source trees.",
   "keywords": [
     "cli",
@@ -46,7 +46,7 @@
     "ci": "npm run lint && npm run build && npm run test:ci"
   },
   "dependencies": {
-    "@noodlestan/purrfiles-entities": "0.0.2",
+    "@noodlestan/purrfiles-entities": "0.0.3",
     "@purrception/lang-ts-extract": "0.2.0",
     "@purrception/primitives": "0.1.0",
     "@purrception/source-fs": "0.1.1"
