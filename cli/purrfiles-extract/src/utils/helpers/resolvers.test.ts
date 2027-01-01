@@ -1,6 +1,7 @@
 import type { DirectoryExtractContext } from '@purrception/source-fs';
 import { describe, expect, it } from 'vitest';
 
+import { findConstantsFile } from './findConstantsFile.js';
 import { findIndexFile } from './findIndexFile.js';
 import { findModuleEntryFile } from './findModuleEntryFile.js';
 import { findModuleSourceFiles } from './findModuleSourceFiles.js';
@@ -15,6 +16,8 @@ function makeContext(path: string, files: string[]): DirectoryExtractContext {
 describe('module file resolvers', () => {
 	const files = [
 		'constants.ts',
+		'constants.test.ts',
+		'constants.d.ts',
 		'index.ts',
 		'index.test.ts',
 		'module.ts',
@@ -25,6 +28,22 @@ describe('module file resolvers', () => {
 
 	it('WHEN the directory has an index file THEN returns it, ignoring test files', () => {
 		expect(findIndexFile(makeContext('/repo/src/module', files))).toBe('index.ts');
+	});
+
+	it('WHEN listing the constants file THEN returns it, ignoring test and declaration files', () => {
+		expect(findConstantsFile(makeContext('/repo/src/module', files))).toBe('constants.ts');
+	});
+
+	it('WHEN the directory has no constants file THEN returns undefined', () => {
+		const filesWithoutConstants = files.filter(file => !file.startsWith('constants'));
+
+		expect(
+			findConstantsFile(makeContext('/repo/src/module', filesWithoutConstants)),
+		).toBeUndefined();
+	});
+
+	it('WHEN custom extensions are given THEN resolves constants only with those extensions', () => {
+		expect(findConstantsFile(makeContext('/repo/src/module', files), ['.mts'])).toBeUndefined();
 	});
 
 	it('WHEN the directory has a types file THEN returns it', () => {

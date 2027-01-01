@@ -6,23 +6,7 @@ import type {
 import { createProgram, createProgramFilesContext } from '@purrception/lang-ts-extract';
 import { type DirectoryEntityProcessor, createEntityExtractContext } from '@purrception/source-fs';
 
-/**
- * Collapses declarations sharing the same name into a single entry.
- *
- * Function overloads yield one declaration per signature; the first one is kept
- * as the canonical declaration, mirroring how the declared symbols are indexed.
- */
-function uniqueDeclarations<T extends { name: string }>(declarations: T[]): T[] {
-	const seen = new Set<string>();
-
-	return declarations.filter(declaration => {
-		if (seen.has(declaration.name)) {
-			return false;
-		}
-		seen.add(declaration.name);
-		return true;
-	});
-}
+import { uniqueDeclarations } from '../../../utils/index.js';
 
 export const entityExtractor: DirectoryEntityProcessor<
 	ModuleEntityPartial,
