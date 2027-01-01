@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 0.0.3
+
+### Added
+
+- **Constants model:** `ModuleEntityData` carries a `constants` names list; `getEntityConstants` returns a module's `constant` declarations (array or predicate filter), and `isConstantDeclaration` from `@purrception/lang-ts` is the underlying guard.
+- **Package entity kind:** `package` added to `ENTITY_TYPES`; `PackageEntityData` carries package-level `constants` declarations, with `createPackageEntityPartial` and meta-service queries `packageHasConstants` and `getPackageConstantsMaybe` (entity name `constants`).
+
+### Changed
+
+- **Interfaces in type lists:** `getEntityTypes` now returns `interface` declarations as well as type aliases (through `@purrception/lang-ts@0.2.0`), preserving their descriptions.
+
 ## 0.0.2
 
 ### Added

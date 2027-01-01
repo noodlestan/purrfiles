@@ -1,6 +1,6 @@
 {
   "name": "@noodlestan/purrfiles-entities",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Purrception entity types and a framework-agnostic meta service.",
   "keywords": [
     "library",
