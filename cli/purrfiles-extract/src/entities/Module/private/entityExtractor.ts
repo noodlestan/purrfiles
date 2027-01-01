@@ -35,10 +35,11 @@ export const entityExtractor: DirectoryEntityProcessor<
 
 	const docs = files.index ? program.extractDocs(files.index) : undefined;
 	const functions = uniqueDeclarations(program.extractFunctions(files.functions));
+	const constants = uniqueDeclarations(program.extractConstants(files.functions));
 	const types = files.types ? program.extractTypes(files.types) : [];
 
 	const imported = program.extractImportedSymbols();
-	const declared = program.indexDeclaredSymbols(functions, types);
+	const declared = program.indexDeclaredSymbols(functions, types, constants);
 
 	return [
 		{
@@ -47,7 +48,7 @@ export const entityExtractor: DirectoryEntityProcessor<
 				...partial,
 				...docs,
 				functions: functions.map(fn => fn.name),
-				constants: [],
+				constants: constants.map(constant => constant.name),
 				symbols: {
 					imported,
 					declared,
