@@ -12,5 +12,6 @@ export type ModuleEntityPartial = PurrfilesEntityPartial & {
 
 export type ModuleEntityData = ModuleEntityPartial &
 	PurrfilesEntityData & {
+		constants: string[];
 		functions: string[];
 	};

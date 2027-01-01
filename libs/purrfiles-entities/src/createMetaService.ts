@@ -1,6 +1,8 @@
+import { PACKAGE_CONSTANTS_ENTITY_NAME } from './constants.js';
 import type {
 	ConstructEntityData,
 	ModuleEntityData,
+	PackageEntityData,
 	PurrfilesEntityData,
 } from './entities/index.js';
 import { indexEntities, resolveEntityExpressionParts } from './private/index.js';
@@ -65,6 +67,16 @@ export function createMetaService(
 		const byType = Object.values(index[pkg] || {});
 
 		return byType.map(byName => Object.values(byName).filter(ent => ent.module === mod)).flat();
+	};
+
+	const getPackageConstantsMaybe = (pkg: string) => {
+		// eslint-disable-next-line dot-notation
+		return index[pkg]?.['package']?.[PACKAGE_CONSTANTS_ENTITY_NAME] as
+			PackageEntityData | undefined;
+	};
+
+	const packageHasConstants = (pkg: string) => {
+		return getPackageConstantsMaybe(pkg) !== undefined;
 	};
 
 	const getPackageConstructNames = (pkg: string) => {
@@ -135,6 +147,8 @@ export function createMetaService(
 		packageHasModule,
 		getModuleMaybe,
 		getModuleEntities,
+		packageHasConstants,
+		getPackageConstantsMaybe,
 		getPackageConstructNames,
 		packageHasConstruct,
 		getConstructMaybe,

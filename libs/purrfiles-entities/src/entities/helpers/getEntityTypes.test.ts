@@ -21,6 +21,14 @@ const declared = {
 		kind: 'function',
 		node: {},
 	},
+	Sample: {
+		at: 'src/types.ts',
+		lang: '@purrception/lang-ts',
+		name: 'Sample',
+		private: false,
+		kind: 'interface',
+		node: { description: 'Sample interface.', members: {} },
+	},
 } as unknown as PurrfilesEntityData['symbols']['declared'];
 
 function makeEntityFixture(): PurrfilesEntityData {
@@ -42,11 +50,12 @@ function makeEntityFixture(): PurrfilesEntityData {
 describe('getEntityTypes', () => {
 	it('FOR an entity it returns only type declarations', () => {
 		const entity = makeEntityFixture();
-		const { ParserConfig } = declared;
+		const { ParserConfig, Sample } = declared;
 
 		const result = getEntityTypes(entity);
 
-		expect(result).toEqual([ParserConfig]);
+		expect(result).toEqual([ParserConfig, Sample]);
+		expect(result[1]?.node.description).toBe('Sample interface.');
 	});
 
 	it('FOR an entity and an array filter it returns matching types', () => {
@@ -56,6 +65,15 @@ describe('getEntityTypes', () => {
 		const result = getEntityTypes(entity, ['ParserConfig', 'parse']);
 
 		expect(result).toEqual([ParserConfig]);
+	});
+
+	it('FOR an entity and an array filter naming an interface it returns the interface', () => {
+		const entity = makeEntityFixture();
+		const { Sample } = declared;
+
+		const result = getEntityTypes(entity, ['Sample']);
+
+		expect(result).toEqual([Sample]);
 	});
 
 	it('FOR an entity and a predicate filter it returns matching types', () => {

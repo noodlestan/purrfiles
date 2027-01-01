@@ -47,6 +47,7 @@ export const entityExtractor: DirectoryEntityProcessor<
 				...partial,
 				...docs,
 				functions: functions.map(fn => fn.name),
+				constants: [],
 				symbols: {
 					imported,
 					declared,

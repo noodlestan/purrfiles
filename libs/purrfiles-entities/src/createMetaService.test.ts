@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type {
 	ConstructEntityData,
 	ModuleEntityData,
+	PackageEntityData,
 	PurrfilesEntityData,
 } from './entities/index.js';
 
@@ -15,10 +16,26 @@ function makeModuleEntityFixture(overrides: Partial<ModuleEntityData> = {}): Mod
 		package: '@art-md/parser',
 		module: undefined,
 		path: 'src/parse',
+		constants: [],
 		functions: ['parse'],
 		symbols: { imported: {}, declared: {} },
 		...overrides,
 	} as ModuleEntityData;
+
+	return entity;
+}
+
+function makePackageEntityFixture(overrides: Partial<PackageEntityData> = {}): PackageEntityData {
+	const entity = {
+		type: 'package',
+		name: 'constants',
+		package: '@art-md/constructs',
+		module: undefined,
+		path: 'src',
+		constants: ['FACTORIES'],
+		symbols: { imported: {}, declared: {} },
+		...overrides,
+	} as PackageEntityData;
 
 	return entity;
 }
@@ -258,6 +275,50 @@ describe('createMetaService', () => {
 		expect(() => createMetaService(duplicated)).toThrow(
 			'Duplicate entity FieldBlock of type construct.',
 		);
+	});
+
+	it('FOR packageHasConstants checks whether a package has package constants', () => {
+		const service = createMetaService([...entities, makePackageEntityFixture()]);
+
+		expect(service.packageHasConstants('@art-md/constructs')).toBe(true);
+		expect(service.packageHasConstants('@art-md/parser')).toBe(false);
+	});
+
+	it('FOR getPackageConstantsMaybe returns the package constants entity or undefined', () => {
+		const packageEntity = makePackageEntityFixture();
+		const service = createMetaService([...entities, packageEntity]);
+
+		expect(service.getPackageConstantsMaybe('@art-md/constructs')).toBe(packageEntity);
+		expect(service.getPackageConstantsMaybe('@art-md/parser')).toBeUndefined();
+	});
+
+	it('FOR createMetaService throws when package constants are duplicated', () => {
+		const duplicated = [...entities, makePackageEntityFixture(), makePackageEntityFixture()];
+
+		expect(() => createMetaService(duplicated)).toThrow(
+			'Duplicate entity constants of type package.',
+		);
+	});
+
+	it('FOR resolveEntityExpression matches package constants by package, type, and name', () => {
+		const packageEntity = makePackageEntityFixture();
+		const service = createMetaService([...entities, packageEntity]);
+
+		expect(service.resolveEntityExpression('@art-md/constructs:package:constants')).toBe(
+			packageEntity,
+		);
+	});
+
+	it('FOR getPackageNames includes the package of a package constants entity', () => {
+		const service = createMetaService([...entities, makePackageEntityFixture()]);
+
+		expect(service.getPackageNames()).toEqual([
+			'@art-md/parser',
+			'@art-md/serializer',
+			'@art-md/constructs',
+		]);
+		expect(service.getPackageModuleNames('@art-md/constructs')).toEqual([]);
+		expect(service.getPackageConstructNames('@art-md/constructs')).toEqual([]);
 	});
 
 	it('FOR createMetaService throws when entity data is invalid', () => {

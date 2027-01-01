@@ -2,4 +2,5 @@
 export * from './Construct/index.js';
 export * from './helpers/index.js';
 export * from './Module/index.js';
+export * from './Package/index.js';
 export * from './types.js';

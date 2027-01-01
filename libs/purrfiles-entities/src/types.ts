@@ -1,6 +1,7 @@
 import type {
 	ConstructEntityData,
 	ModuleEntityData,
+	PackageEntityData,
 	PurrfilesEntityData,
 } from './entities/index.js';
 
@@ -22,6 +23,8 @@ export type PurrfilesMetaAPI = {
 	packageHasModule(pkg: string, mod: string): boolean;
 	getModuleMaybe(pkg: string, mod: string): ModuleEntityData | undefined;
 	getModuleEntities(pkg: string, mod: string): PurrfilesEntityData[];
+	packageHasConstants(pkg: string): boolean;
+	getPackageConstantsMaybe(pkg: string): PackageEntityData | undefined;
 	getPackageConstructNames(pkg: string): string[];
 	packageHasConstruct(pkg: string, name: string): boolean;
 	getConstructMaybe(pkg: string, name: string): ConstructEntityData | undefined;
